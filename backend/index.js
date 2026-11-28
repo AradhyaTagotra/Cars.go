@@ -1,5 +1,5 @@
 const app = require("./app");
-const logger = require("./logger");
+const logger = require("./config/logger");
 
 const PORT = process.env.PORT || 5000;
 

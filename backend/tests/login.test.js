@@ -1,16 +1,15 @@
 process.env.JWT_SECRET = "test-secret";
 
-jest.mock("../db", () => ({ query: jest.fn() }));
+jest.mock("../config/db", () => ({ query: jest.fn() }));
 jest.mock("bcrypt", () => ({ compare: jest.fn(), hash: jest.fn() }));
-jest.mock("../logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn() }));
-jest.mock("../logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn(), http: jest.fn() }));
+jest.mock("../config/logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn(), http: jest.fn() }));
 
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const pool = require("../db");
+const pool = require("../config/db");
 const app = require("../app");
-const logger = require("../logger");
+const logger = require("../config/logger");
 
 const user = { id: 7, email: "admin@example.com", password_hash: "hashed", role: "admin" };
 

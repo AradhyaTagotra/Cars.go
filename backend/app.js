@@ -1,15 +1,15 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-const pool = require("./db");
+const pool = require("./config/db");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const verifyToken = require("./authMiddleware");
-const { S3Client, DeleteObjectCommand } = require("@aws-sdk/client-s3");
+const { DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const { Upload } = require("@aws-sdk/lib-storage");
 const multer = require("multer");
 const { isAdminRole, getS3Key } = require("./helpers");
-const logger = require("./logger");
+const logger = require("./config/logger");
 
 const app = express();
 app.use(cors());
@@ -19,13 +19,7 @@ app.use(morgan(":method :url :status :response-time ms - :res[content-length]", 
   stream: { write: (message) => logger.http(message.trim()) },
 }));
 
-const s3 = new S3Client({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  },
-});
+const s3 = require("./config/s3");
 
 const upload = multer({ storage: multer.memoryStorage() });
 const api = express.Router();
