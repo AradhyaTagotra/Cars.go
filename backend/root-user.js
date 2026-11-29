@@ -1,5 +1,5 @@
 const bcrypt  =require("bcrypt");
-const pool = require("./db");
+const pool = require("./config/db");
 
 async function createRootUser() {
     const email = "your-email@example.com";

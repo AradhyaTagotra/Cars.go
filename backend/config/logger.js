@@ -19,7 +19,7 @@ const logger = createLogger({
     : [
         new transports.Console(),
                 new DailyRotateFile({
-          filename: path.join(__dirname, "logs", "combined-%DATE%.log"),
+          filename: path.join(__dirname, "..", "logs", "combined-%DATE%.log"),
           datePattern: "YYYY-MM-DD",
           utc: true,
           maxSize: "20m",
@@ -27,7 +27,7 @@ const logger = createLogger({
           zippedArchive: true,
         }),
         new DailyRotateFile({
-          filename: path.join(__dirname, "logs", "error-%DATE%.log"),
+          filename: path.join(__dirname, "..", "logs", "error-%DATE%.log"),
           level: "error",
           datePattern: "YYYY-MM-DD",
           utc: true,

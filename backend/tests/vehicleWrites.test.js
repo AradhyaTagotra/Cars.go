@@ -9,11 +9,11 @@ jest.mock("@aws-sdk/client-s3", () => ({
   DeleteObjectCommand: jest.fn().mockImplementation((input) => ({ input })),
 }));
 
-jest.mock("../db",() =>({query:jest.fn()}));
+jest.mock("../config/db",() =>({query:jest.fn()}));
 
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
-const pool = require("../db");
+const pool = require("../config/db");
 const app = require("../app");
 const { DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const BASE = "https://test-bucket.s3.eu-north-1.amazonaws.com/";
