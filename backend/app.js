@@ -10,6 +10,7 @@ const { Upload } = require("@aws-sdk/lib-storage");
 const multer = require("multer");
 const { isAdminRole, getS3Key } = require("./helpers");
 const logger = require("./config/logger");
+const routes = require("./routes");
 
 const app = express();
 app.use(cors());
@@ -24,15 +25,6 @@ const s3 = require("./config/s3");
 const upload = multer({ storage: multer.memoryStorage() });
 const api = express.Router();
 
-api.get("/test-db", async (req, res) => {
-  try {
-    const result = await pool.query("SELECT NOW()");
-    res.json(result.rows);
-  }
-  catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
 api.get("/vehicles", async (req, res) => {
   try {
@@ -357,29 +349,8 @@ api.delete("/vehicles/:id", verifyToken, async (req, res) => {
   }
 });
 
-api.get("/lookups", async (req, res) => {
-  try {
-    const [makes, statuses, gearboxTypes, fuelTypes, bodyTypes] = await Promise.all([
-      pool.query("SELECT id, name FROM make ORDER BY name"),
-      pool.query("SELECT id, name FROM status ORDER BY name"),
-      pool.query("SELECT id, name FROM gearbox_type ORDER BY name"),
-      pool.query("SELECT id, name FROM fuel_type ORDER BY name"),
-      pool.query("SELECT id, name FROM body_type ORDER BY name")
-    ]);
 
-    res.json({
-      makes: makes.rows,
-      statuses: statuses.rows,
-      gearboxTypes: gearboxTypes.rows,
-      fuelTypes: fuelTypes.rows,
-      bodyTypes: bodyTypes.rows
-    });
-  }
-  catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
+app.use("/api/v1", routes);
 app.use("/api/v1", api);
 
 app.get("/", (req, res) => {
