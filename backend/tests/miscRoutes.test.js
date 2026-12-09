@@ -1,7 +1,7 @@
-jest.mock("../db", () => ({ query: jest.fn() }));
+jest.mock("../config/db", () => ({ query: jest.fn() }));
 
 const request = require("supertest");
-const pool = require("../db");
+const pool = require("../config/db");
 const app = require("../app");
 
 beforeEach(() => {

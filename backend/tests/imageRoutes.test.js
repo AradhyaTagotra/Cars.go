@@ -5,7 +5,7 @@ process.env.AWS_REGION = "eu-north-1";
 const mockSend = jest.fn();
 const mockUploadDone = jest.fn();
 
-jest.mock("../db", () => ({ query: jest.fn() }));
+jest.mock("../config/db", () => ({ query: jest.fn() }));
 jest.mock("@aws-sdk/client-s3", () => ({
   S3Client: jest.fn().mockImplementation(() => ({ send: mockSend })),
   PutObjectCommand: jest.fn(),
@@ -14,15 +14,14 @@ jest.mock("@aws-sdk/client-s3", () => ({
 jest.mock("@aws-sdk/lib-storage", () => ({
   Upload: jest.fn().mockImplementation(() => ({ done: mockUploadDone })),
 }));
-jest.mock("../logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn() }));
-jest.mock("../logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn(), http: jest.fn() }));
+jest.mock("../config/logger", () => ({ info: jest.fn(), warn: jest.fn(), error: jest.fn(), http: jest.fn() }));
 
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
-const pool = require("../db");
+const pool = require("../config/db");
 const { DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const app = require("../app");
-const logger = require("../logger");
+const logger = require("../config/logger");
 
 const tokenFor = (role) =>
   jwt.sign({ id: 1, role, email: "t@example.com" }, "test-secret", { expiresIn: "1h" });

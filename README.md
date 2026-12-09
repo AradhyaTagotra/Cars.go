@@ -46,7 +46,7 @@ cd Cars.go
 ```bash
 cd backend
 npm install
-node index.js
+npm run dev
 ```
  
    Before running it, create a `backend/.env` file with `DATABASE_URL`, `JWT_SECRET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` and `AWS_S3_BUCKET`. The API runs on port 5000.

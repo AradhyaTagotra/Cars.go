@@ -1,12 +1,12 @@
 process.env.JWT_SECRET = "test-secret";
 
-jest.mock("../db", () => ({ query: jest.fn() }));
+jest.mock("../config/db", () => ({ query: jest.fn() }));
 jest.mock("bcrypt", () => ({ compare: jest.fn(), hash: jest.fn() }));
 
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const pool = require("../db");
+const pool = require("../config/db");
 const app = require("../app");
 
 const tokenFor = (role) => 
