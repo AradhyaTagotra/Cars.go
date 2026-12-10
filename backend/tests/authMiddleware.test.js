@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const verifyToken =require("../authMiddleware");
+const verifyToken =require("../middleware/authMiddleware");
 
 const SECRET = "test-secret";
 
