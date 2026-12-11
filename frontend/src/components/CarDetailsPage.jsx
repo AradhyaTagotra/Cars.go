@@ -1,3 +1,4 @@
+import { apiRequest } from "../services/api";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import ImageGallery from "./ImageGallery";
@@ -12,7 +13,7 @@ function CarDetailsPage() {
   const isAdmin = role === "root" || role === "admin";
 
   const loadCar = () => {
-    fetch(`/api/v1/vehicles`)
+    apiRequest(`/vehicles`)
       .then(res => res.json())
       .then(data => {
         const found = data.find(c => c.id === Number(id));
