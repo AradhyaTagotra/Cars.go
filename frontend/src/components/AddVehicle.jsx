@@ -1,3 +1,4 @@
+import { apiRequest } from "../services/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -22,7 +23,7 @@ function AddVehicle() {
     });
 
     useEffect(() => {
-        fetch("/api/v1/lookups")
+        apiRequest("/lookups")
             .then((res) => res.json())
             .then((data) => setLookups(data))
             .catch(() => setError("Failed to load form options"));

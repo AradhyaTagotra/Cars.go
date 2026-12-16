@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { apiRequest } from "../services/api";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import ImageGallery from "./ImageGallery";
 import "./CarDetailsPage.css";
@@ -11,18 +12,18 @@ function CarDetailsPage() {
    const role = localStorage.getItem("role");
   const isAdmin = role === "root" || role === "admin";
 
-  const loadCar = () => {
-    fetch(`/api/v1/vehicles`)
-      .then(res => res.json())
-      .then(data => {
-        const found = data.find(c => c.id === Number(id));
-        setCar(found);
-      });
-  };
+  const loadCar = useCallback(() => {
+  apiRequest(`/vehicles`)
+    .then(res => res.json())
+    .then(data => {
+      const found = data.find(c => c.id === Number(id));
+      setCar(found);
+    });
+}, [id]);
 
-  useEffect(() => {
-    loadCar();
-  }, [id]);
+useEffect(() => {
+  loadCar();
+}, [loadCar]);
 
   const handleUpload = async (e) => {
     const file = e.target.files[0];

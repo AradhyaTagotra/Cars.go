@@ -1,3 +1,4 @@
+import { apiRequest } from "../services/api";
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -9,12 +10,12 @@ function EditVehicle() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`/api/v1/vehicles/${id}`)
+    apiRequest(`/vehicles/${id}`)
       .then((res) => res.json())
       .then((data) => setFormData(data))
       .catch(() => setError("Failed to load vehicle"));
 
-    fetch("/api/v1/lookups")
+    apiRequest("/lookups")
       .then((res) => res.json())
       .then((data) => setLookups(data))
       .catch(() => setError("Failed to load form options"));

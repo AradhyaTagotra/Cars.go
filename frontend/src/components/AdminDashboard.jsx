@@ -1,3 +1,4 @@
+import { apiRequest } from "../services/api";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -12,7 +13,7 @@ function AdminDashboard() {
             navigate("/admin/login");
             return;
         }
-        fetch("/api/v1/vehicles")
+        apiRequest("/vehicles")
             .then((res) => res.json())
             .then((data) => setVehicles(data))
             .catch(() => setError("Failed to load vehicles"));

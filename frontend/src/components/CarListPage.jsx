@@ -1,3 +1,4 @@
+import { apiRequest } from "../services/api";
 import { useState, useEffect } from "react";
 import CarCard from "./CarCard";
 import { Link } from "react-router-dom";
@@ -16,7 +17,7 @@ function CarListPage() {
   });
 
   useEffect ( () => {
-    fetch(`/api/v1/vehicles`)
+    apiRequest(`/vehicles`)
     .then(res => res.json())
     .then(data => setCars(data))
     .catch(err => console.error("Failed to fetch vehicles:", err));
