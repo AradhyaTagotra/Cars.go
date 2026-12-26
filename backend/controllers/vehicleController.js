@@ -2,7 +2,7 @@ const pool = require("../config/db");
 const logger = require("../config/logger");
 const s3 = require("../config/s3");
 const { DeleteObjectCommand } = require("@aws-sdk/client-s3");
-const { getS3Key } = require("../helpers");
+const { isAdminRole, getS3Key } = require("../helpers");
 
 async function getVehicles(req, res) {
   try {
@@ -28,6 +28,7 @@ async function getVehicles(req, res) {
       LEFT JOIN gearbox_type ON vehicle.gearbox_type = gearbox_type.id
       LEFT JOIN fuel_type ON vehicle.fuel_type = fuel_type.id
       LEFT JOIN body_type ON vehicle.body_type = body_type.id
+      ORDER BY vehicle.id DESC
     `);
 
     const imagesResult = await pool.query('SELECT * FROM vehicle_images');
@@ -95,7 +96,7 @@ async function getVehicleById(req, res) {
 }
 
 async function createVehicle(req, res) {
-  if (req.user.role !== "root" && req.user.role !== "admin") {
+  if (!isAdminRole(req.user.role)) {
     return res.status(403).json({ error: "Only admin can add listings" });
   }
 
@@ -124,7 +125,7 @@ async function createVehicle(req, res) {
 }
 
 async function updateVehicle(req, res) {
-  if (req.user.role !== "root" && req.user.role !== "admin") {
+  if (!isAdminRole(req.user.role)) {
     return res.status(403).json({ error: "Only admin can edit listings" });
   }
 
@@ -156,7 +157,7 @@ async function updateVehicle(req, res) {
 }
 
 async function deleteVehicle(req, res) {
-  if (req.user.role !== "root" && req.user.role !== "admin") {
+  if (!isAdminRole(req.user.role)) {
     
     return res.status(403).json({ error: "Only admins can delete listings" });
   }

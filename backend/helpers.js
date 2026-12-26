@@ -1,5 +1,7 @@
+const {ROLES} = require("./constants/roles");
+
 function isAdminRole(role){
-    return role === "root" || role === "admin";
+    return role === ROLES.ROOT || role === ROLES.ADMIN;
 }
 
 function getS3Key(imagepath, bucket, region){
