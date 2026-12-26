@@ -2,6 +2,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const pool = require("../config/db");
 const logger = require("../config/logger");
+const { ROLES } = require("../constants/roles");
 
 async function login(req, res) {
   const { email, password } = req.body;
@@ -37,7 +38,7 @@ async function login(req, res) {
 }
 
 async function createAdmin(req, res) {
-  if (req.user.role !== "root") {
+  if (req.user.role !== ROLES.ROOT) {
     return res.status(403).json({ error: "Only the root user can create admin accounts" });
   }
   const { email, password } = req.body;
@@ -46,7 +47,7 @@ async function createAdmin(req, res) {
     const hashedPassword = await bcrypt.hash(password, 10);
     const result = await pool.query(
       "INSERT INTO users (email, password_hash, role) VALUES ($1,$2,$3) RETURNING email, id , role",
-      [email, hashedPassword, "admin"]
+      [email, hashedPassword, ROLES.ADMIN]
     );
     res.json({ message: "Admin created successfully", user: result.rows[0] });
   } catch (err) {

@@ -28,6 +28,7 @@ describe("GET /api/vehicles", () => {
     });
     const res =await request(app).get("/api/v1/vehicles");
 
+    expect(pool.query.mock.calls[0][0]).toMatch(/ORDER BY vehicle\.id DESC/);
     expect(res.status).toBe(200);
     expect(res.body).toHaveLength(2);
     expect(res.body[0].images.map((i) => i.id)).toEqual([10,11]);
